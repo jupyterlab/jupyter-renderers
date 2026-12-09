@@ -23,6 +23,20 @@ To remove the extension, execute:
 pip uninstall jupyterlab_mathjax2
 ```
 
+## Configuration
+
+The extension loads MathJax 2.7.7 from cdnjs with the `TeX-AMS_HTML-full,Safe`
+configuration. To use another MathJax 2 script or configuration, set
+`fullMathjaxUrl` or `mathjaxConfig` in the page config, for example in
+`{sys-prefix}/etc/jupyter/labconfig/page_config.json`:
+
+```json
+{
+  "fullMathjaxUrl": "https://example.com/mathjax/2.7.7/MathJax.js",
+  "mathjaxConfig": "TeX-AMS-MML_HTMLorMML"
+}
+```
+
 ## Contributing
 
 ### Development install
