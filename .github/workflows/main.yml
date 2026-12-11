@@ -56,9 +56,9 @@ jobs:
         pip uninstall -y "jupyterlab_${{ matrix.extension }}" jupyterlab
 
     - name: Upload extension packages
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
-        name: extension-artifacts
+        name: extension-artifacts-${{ matrix.extension }}
         path: packages/${{ matrix.extension }}-extension/dist/jupyterlab_${{ matrix.extension }}*
         if-no-files-found: error
 
@@ -95,9 +95,9 @@ jobs:
       uses: jupyterlab/maintainer-tools/.github/actions/base-setup@v1
 
     - name: Download extension package
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v4
       with:
-        name: extension-artifacts
+        name: extension-artifacts-${{ matrix.extension }}
 
     - name: Install the extension
       run: |
@@ -109,8 +109,13 @@ jobs:
       env:
         PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
       run: |
+        # Galata has to match the JupyterLab version under test: the newest
+        # 5.x release expects JupyterLab 4.1 or later (its notebook helpers
+        # wait for markup that 4.0 doesn't have), so 4.0 gets Galata 5.0.x.
         if [[ "${{ matrix.jupyterlab }}" == "3.6" ]]; then
           sed -i s/5.0.0/4.0.0/ package.json
+        else
+          sed -i 's/"\^5.0.0"/"~5.0.0"/' package.json
         fi
         jlpm install
 
@@ -132,7 +137,7 @@ jobs:
 
     - name: Upload Playwright Test report
       if: always()
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: jupyterlab_${{ matrix.extension }}-${{ matrix.jupyterlab }}-playwright-tests
         path: |
