@@ -56,9 +56,9 @@ jobs:
         pip uninstall -y "jupyterlab_${{ matrix.extension }}" jupyterlab
 
     - name: Upload extension packages
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
-        name: extension-artifacts
+        name: extension-artifacts-${{ matrix.extension }}
         path: packages/${{ matrix.extension }}-extension/dist/jupyterlab_${{ matrix.extension }}*
         if-no-files-found: error
 
@@ -95,9 +95,9 @@ jobs:
       uses: jupyterlab/maintainer-tools/.github/actions/base-setup@v1
 
     - name: Download extension package
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v4
       with:
-        name: extension-artifacts
+        name: extension-artifacts-${{ matrix.extension }}
 
     - name: Install the extension
       run: |
@@ -132,7 +132,7 @@ jobs:
 
     - name: Upload Playwright Test report
       if: always()
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: jupyterlab_${{ matrix.extension }}-${{ matrix.jupyterlab }}-playwright-tests
         path: |
