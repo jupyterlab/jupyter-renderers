@@ -110,8 +110,8 @@ jobs:
         PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
       run: |
         # Galata has to match the JupyterLab version under test: the newest
-        # 5.x helpers wait for notebook and file browser elements that only
-        # JupyterLab 4.1 and later have, so JupyterLab 4.0 gets Galata 5.0.x.
+        # 5.x release expects JupyterLab 4.1 or later (its notebook helpers
+        # wait for markup that 4.0 doesn't have), so 4.0 gets Galata 5.0.x.
         if [[ "${{ matrix.jupyterlab }}" == "3.6" ]]; then
           sed -i s/5.0.0/4.0.0/ package.json
         else
