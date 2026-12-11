@@ -109,8 +109,13 @@ jobs:
       env:
         PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
       run: |
+        # Galata has to match the JupyterLab version under test: the newest
+        # 5.x helpers wait for notebook and file browser elements that only
+        # JupyterLab 4.1 and later have, so JupyterLab 4.0 gets Galata 5.0.x.
         if [[ "${{ matrix.jupyterlab }}" == "3.6" ]]; then
           sed -i s/5.0.0/4.0.0/ package.json
+        else
+          sed -i 's/"\^5.0.0"/"~5.0.0"/' package.json
         fi
         jlpm install
 
